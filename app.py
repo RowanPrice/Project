@@ -29,7 +29,7 @@ def update_game():
         game.scram()
 
 def state():
-    centre = game.get_center_status()
+    center = game.get_center_status()
     enrichment = game.get_enrichment_status()
     reactor = game.get_status()
     return {
@@ -46,10 +46,10 @@ def state():
             "rate_percentage": game.battery.rate_percentage
         },
         "science": {
-            "enriched_fuel": centre["enriched_fuel"],
-            "unenriched_fuel": centre["unenriched_fuel"],
+            "enriched_fuel": center["enriched_fuel"],
+            "unenriched_fuel": center["unenriched_fuel"],
             "enrichment": enrichment,
-            "upgrades": centre["upgrades"]
+            "upgrades": center["upgrades"]
         },
         "administration": {
             "active_contract": game.active_contract,
@@ -71,7 +71,7 @@ def battery_image(filename):
 @app.post("/building/<building>")
 def enter_building(building):
     global game_mode
-    if building in ("power_plant", "science_centre", "battery", "administration"):
+    if building in ("power_plant", "science_center", "battery", "administration"):
         game_mode = building
     return redirect(url_for("index"))
 
@@ -83,7 +83,7 @@ def return_to_map():
 
 @app.post("/dev/add-money")
 def add_dev_money():
-    game.money += 1000
+    game.money = game.money*10
     return jsonify(state())
 
 @app.post("/administration/start-contract")
@@ -115,7 +115,7 @@ def get_state():
 @app.post("/mode/<mode>")
 def set_mode(mode):
     global game_mode
-    if mode in ("power_plant", "science_centre", "battery","administration"):
+    if mode in ("power_plant", "science_center", "battery","administration"):
         game_mode = mode
     return redirect(url_for("index"))
 

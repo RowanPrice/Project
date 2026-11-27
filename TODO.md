@@ -10,5 +10,5 @@
 - [ ] workers have continuous salary
 - [ ] gradual raising + lowering of rods when scramming and stuff
 - [ ] enrichment
-- [ ] make fuel required for using reactor
+- [x] make fuel required for using reactor
 - [ ] move upgrades + contracts to their respective JSONS

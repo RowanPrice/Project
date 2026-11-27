@@ -56,6 +56,7 @@ class Game:
         self.scrammed_recently = False
         self.average_rod_depth = 0
         self.temperature_multiplier = 1
+        self.fuel_enriching = 0
 
     # Battery controls
     def select_battery_mode(self, mode:str):
@@ -226,6 +227,7 @@ class Game:
         self.enrichment_duration = (centrifuge.time_per_fuel * fuel_amount) / 1 + fuel_amount*0.005 + centrifuge.speed_multiplier
         self.enrichment_elapsed = 0
         self.science_center.unenriched_fuel -= fuel_amount
+        self.fuel_enriching = fuel_amount
         self.enrichment_in_progress = True
         return True
 
@@ -249,6 +251,8 @@ class Game:
         self.enrichment_elapsed = min(self.enrichment_elapsed + elapsed_seconds, self.enrichment_duration)
         if self.enrichment_elapsed >= self.enrichment_duration:
             self.enrichment_in_progress = False
+            self.science_center.enriched_fuel += self.fuel_enriching
+            self.fuel_enriching = 0
             return True
         return False
 
@@ -319,11 +323,11 @@ class Game:
             dict
                 collection of science center attributes
         """
-        centre = self.science_center
-        centrifuge = centre.centrifuge
+        center = self.science_center
+        centrifuge = center.centrifuge
         return {
-            "enriched_fuel": centre.enriched_fuel,
-            "unenriched_fuel": centre.unenriched_fuel,
+            "enriched_fuel": center.enriched_fuel,
+            "unenriched_fuel": center.unenriched_fuel,
             "speed_multiplier": centrifuge.speed_multiplier,
             "upgrades": self.upgrades
         }

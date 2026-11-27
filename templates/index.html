@@ -23,8 +23,8 @@
             <form action="{{ url_for('set_mode', mode='power_plant') }}" method="post">
                 <button class="mode-button {% if data.mode == 'power_plant' %}active{% endif %}">Power Plant</button>
             </form>
-            <form action="{{ url_for('set_mode', mode='science_centre') }}" method="post">
-                <button class="mode-button {% if data.mode == 'science_centre' %}active{% endif %}">Science Centre</button>
+            <form action="{{ url_for('set_mode', mode='science_center') }}" method="post">
+                <button class="mode-button {% if data.mode == 'science_center' %}active{% endif %}">Science center</button>
             </form>
             <form action="{{ url_for('set_mode', mode='battery') }}" method="post">
                 <button class="mode-button {% if data.mode == 'battery' %}active{% endif %}">Battery</button>
@@ -43,9 +43,9 @@
                         <strong>Power Plant</strong>
                     </button>
                 </form>
-                <form class="building-card research" action="{{ url_for('enter_building', building='science_centre') }}" method="post">
+                <form class="building-card research" action="{{ url_for('enter_building', building='science_center') }}" method="post">
                     <button>
-                        <strong>Science Centre</strong>
+                        <strong>Science center</strong>
                     </button>
                 </form>
                 <form class="building-card energy" action="{{ url_for('enter_building', building='battery') }}" method="post">
@@ -107,12 +107,12 @@
                 </div>
             </div>
         </section>
-        {% elif data.mode == 'science_centre' %}
+        {% elif data.mode == 'science_center' %}
         <section class="workspace">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">RESEARCH AND DEVELOPMENT</p>
-                    <h2>Science Centre</h2>
+                    <h2>Science Center</h2>
                 </div>
                 <span class="money">£{{ "{:,}".format(data.money) }}</span>
             </div>
@@ -128,21 +128,17 @@
                             <div><span>Enriched fuel</span><strong id="enriched-fuel">{{ data.science.enriched_fuel }}</strong></div>
                             <div class="fuel-buy-line"><span>Unenriched fuel</span><strong id="unenriched-fuel">{{ data.science.unenriched_fuel }}</strong><form class="no-refresh-form" action="{{ url_for('buy_fuel') }}" method="post"><input type="hidden" name="amount" value="100"><button class="plus-button">Buy 100</button></form></div>
                         </div>
-                        <div class="metrics-list">
-                            <p>Centrifuge quality <b>Level {{ data.science.quality_level }} · {{ data.science.enrichment_multiplier }}x</b></p>
-                            <p>Centrifuge speed <b>Level {{ data.science.speed_level }} · {{ data.science.speed_multiplier }}x</b></p>
-                        </div>
                         <form class="enrichment-form no-refresh-form" action="{{ url_for('start_enrichment') }}" method="post">
                             <label for="fuel-amount">Fuel to enrich</label>
-                            <div class="amount-row"><input id="fuel-amount" name="amount" type="number" min="0" max="{{ data.science.unenriched_fuel }}" value="{{ [100, data.science.unenriched_fuel]|min }}" required><span>units</span></div>
-                            <button class="primary-button" {% if data.science.unenriched_fuel == 0 or data.science.enrichment.in_progress %}disabled{% endif %}>Start Enrichment</button>
+                            <div class="amount-row"><input id="fuel-amount" name="amount" type="number" min="0" max=inf value="{{ [100, data.science.unenriched_fuel]|min }}" required><span>units</span></div>
+                            <button class="primary-button" {% if data.science.enrichment.in_progress %}disabled{% endif %}>Start Enrichment</button>
                         </form>
                         <div class="progress-area">
                             <div class="progress-label"><span>Progress</span><b id="progress-value">{{ "%.1f"|format(data.science.enrichment.progress * 100) }}%</b></div>
                             <p id="time-left">{% if data.science.enrichment.in_progress %}{{ "%.0f"|format(data.science.enrichment.time_left) }} seconds remaining{% else %}Ready for a new batch{% endif %}</p>
                         </div>
                     </div>
-                    <div class="sprite-placeholder"><span>CENTRIFUGE SPRITE<br>PLACEHOLDER</span></div>
+                    <div class="sprite-placeholder">{% if data.science.enrichment.in_progress %}<img src="/sprites/interior_sprites/Centrifuge_closed.svg" alt="Centrifuge closed lid">{%  else %}<img src="/sprites/interior_sprites/Centrifuge_open.svg" alt="Centrifuge open lid">{% endif %}</div>
                 </div>
                 <button type="button" class="dev-button" id="skip-enrichment">DEV: Skip wait</button>
             </section>
