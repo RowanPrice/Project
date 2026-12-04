@@ -4,7 +4,6 @@ from science import ScienceCenter
 from pathlib import Path
 import random
 import json
-import sys
 
 class Game:
     """
