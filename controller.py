@@ -46,7 +46,7 @@ class Game:
         self.contracts = json.loads(Path("jsons/contracts.json").read_text(encoding="utf-8"))
         self.upgrades = json.loads(Path("jsons/upgrades.json").read_text(encoding="utf-8"))
         self.money:int = 10000000
-        self.energy_production:int = 0
+        self.energy_production:int|float = 0
         self.energy_production_multiplier:float = 1.0
         self.enrichment_in_progress:bool = False
         self.enrichment_elapsed:int|float = 0
@@ -156,7 +156,7 @@ class Game:
 
         Returns
         -------
-            allowed: int
+            allowed: int|float
                 amount of charge removed from the battery
         """
         if amount < 0:
@@ -357,6 +357,8 @@ class Game:
         ----------
             elapsed_seconds: int
                 time since last update
+            override: int
+                skips the function, preventing the elapsed seconds timer from building up and giving a massive sum of money (used during battery charging)
         """
         if override == 0:
             pass

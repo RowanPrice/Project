@@ -15,14 +15,6 @@
       "effect": "self.science_center.fuel_usage_rate = self.science_center.fuel_usage_rate * 0.8"
     }
   },
-  "Cooling Systems": {
-    "Liquid Helium System": {
-      "cost": 1000000,
-      "description": "reduces temperature by 100\u00b0C",
-      "purchased": false,
-      "effect": "self.temperature -= 100"
-    }
-  },
   "Energy Systems": {
     "Improved Turbines": {
       "cost": 1000000,
@@ -122,9 +114,9 @@
   "Enrichment Systems": {
     "Centrifuge Efficiency": {
       "cost": 1000000,
-      "description": "Improves centrifuge speed by 10%",
+      "description": "Decreases centrifuge speed by 10%",
       "purchased": false,
-      "effect": 0.9
+      "effect": "self.centrifuge.time_per_fuel = self.centrifuge.time_per_fuel*0.9"
     },
     "Advanced Filtration": {
       "cost": 1000000,
@@ -136,13 +128,13 @@
       "cost": 1000000,
       "description": "Significantly faster enrichment (30%)",
       "purchased": false,
-      "effect": 0.7
+      "effect": "self.centrifuge.time_per_fuel = self.centrifuge.time_per_fuel*0.7"
     },
     "Light-Speed Centrifuge": {
       "cost": 1000000,
       "description": "Enrichment is instant",
       "purchased": false,
-      "effect": 0
+      "effect": "self.centrifuge.time_per_fuel = 0"
     }
   }
 }

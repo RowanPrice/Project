@@ -157,7 +157,6 @@ def buy_fuel():
 @app.post("/science/start-enrichment")
 def start_enrichment():
     amount = int(request.form.get("amount", 0))
-    percentage = float(request.form.get("percentage", 4.5))
     started = game.start_enrichment(amount)
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
         update_game()
