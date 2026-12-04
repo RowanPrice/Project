@@ -4,6 +4,7 @@ from science import ScienceCenter
 from pathlib import Path
 import random
 import json
+import sys
 
 class Game:
     """
@@ -45,7 +46,7 @@ class Game:
         self.science_center = ScienceCenter()
         self.contracts = json.loads(Path("jsons/contracts.json").read_text(encoding="utf-8"))
         self.upgrades = json.loads(Path("jsons/upgrades.json").read_text(encoding="utf-8"))
-        self.money:int = 100000
+        self.money:int = 10000000
         self.energy_production:int = 0
         self.energy_production_multiplier:float = 1.0
         self.enrichment_in_progress:bool = False
@@ -67,10 +68,6 @@ class Game:
         ----------
             mode: str
                 mode for the battery to be changed to - either charging or discharging
-
-        Returns
-        -------
-
         """
         mode = mode.lower()
         if mode not in ("charging", "discharging"):
@@ -85,10 +82,6 @@ class Game:
         ----------
             percentage: int
                 percentage to charge at
-
-        Returns
-        -------
-
         """
         if not 0 <= percentage <= 100:
             raise ValueError("Rate percentage must be between 0 and 100")
@@ -177,10 +170,6 @@ class Game:
     def recharge_battery(self):
         """
         sets battery charge to its maximum
-
-        Returns
-        -------
-
         """
         self.battery.current_charge = self.battery.capacity
 
@@ -311,6 +300,7 @@ class Game:
             return False
         self.money -= upgrade["cost"]
         upgrade["purchased"] = True
+        exec(upgrade["effect"])
 
         return True
 
@@ -335,10 +325,6 @@ class Game:
     def update_energy(self):
         """
         if the power plant is off, energy is set to 0. if it is on energy is calculated and set by a formula
-
-        Returns
-        -------
-
         """
         if not self.power_plant_on:
             self.energy_production = 0
@@ -355,10 +341,6 @@ class Game:
                 time since last update
             override: int
                 whether the money should be updated or not - used when battery is charging
-
-        Returns
-        -------
-
         """
         try:
             if override == 0:
@@ -376,10 +358,6 @@ class Game:
         ----------
             elapsed_seconds: int
                 time since last update
-
-        Returns
-        -------
-
         """
         if override == 0:
             pass
@@ -423,10 +401,6 @@ class Game:
         ----------
             elapsed_seconds: int
                 time since last update
-
-        Returns
-        -------
-
         """
         self.science_center.enriched_fuel -= round(elapsed_seconds * self.science_center.fuel_usage_rate * (self.average_rod_depth/100),0)
 
@@ -451,12 +425,8 @@ class Game:
     def scram(self):
         """
         forcefully lowers all rods to their maximum depth to lower the reactor temperature
-
-        Returns
-        -------
-
         """
-        print('Reactor temperature exceeded safe limits. Auto scram initiated')
+        print('Reactor temperature exceeded safe limits. Scram initiated')
         for i in range(len(self.reactor.rods)):
             self.lower_rod(i, self.reactor.max_rod_depth)
             self.scrammed_recently = True
@@ -483,10 +453,6 @@ class Game:
                 the index of the rod to be raised
             raise_amount: int
                 the amount the rod should be raised
-
-        Returns
-        -------
-
         """
         if 0 <= rod_index < self.reactor.num_rods:
             if self.reactor.rods[rod_index]+raise_amount <= self.reactor.max_rod_depth:
@@ -507,10 +473,6 @@ class Game:
                 the index of the rod to be raised
             lower_amount: int
                 the amount the rod should be raised
-
-        Returns
-        -------
-
         """
         if 0 <= rod_index < self.reactor.num_rods:
             if self.reactor.rods[rod_index]-lower_amount >= 0:

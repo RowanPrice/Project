@@ -1,5 +1,5 @@
-- [ ] get upgrades doing something
-- [ ] add docstrings
+- [x] get upgrades doing something
+- [x] add docstrings
 - [ ] sprites
 - [ ] add hiring
 - [x] battery charging off of power
@@ -9,6 +9,6 @@
 - [ ] add (dis)charging percentage slider - (now an upgrade)
 - [ ] workers have continuous salary
 - [ ] gradual raising + lowering of rods when scramming and stuff
-- [ ] enrichment
+- [x] enrichment
 - [x] make fuel required for using reactor
-- [ ] move upgrades + contracts to their respective JSONS
+- [x] move upgrades + contracts to their respective JSONS

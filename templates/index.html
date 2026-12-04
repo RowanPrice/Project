@@ -148,7 +148,7 @@
                     <div class="upgrade-header"><span>Category</span><span>Upgrade</span><span>Effect</span><span>Cost</span><span></span></div>
                     {% for category, upgrades in data.science.upgrades.items() %}
                         {% for name, upgrade in upgrades.items() %}
-                        <div class="upgrade-row" data-upgrade-category="{{ category }}" data-upgrade-name="{{ name }}"><span>{{ category }}</span><strong>{{ name }}</strong><span>{{ upgrade.effect }}</span><span>£{{ "{:,}".format(upgrade.cost) }}</span><form class="upgrade-form" action="{{ url_for('purchase_upgrade') }}" method="post"><input type="hidden" name="category" value="{{ category }}"><input type="hidden" name="name" value="{{ name }}"><button class="small-button" {% if upgrade.purchased or data.money < upgrade.cost %}disabled{% endif %}>{% if upgrade.purchased %}Purchased{% elif data.money < upgrade.cost %}Not enough money{% else %}Purchase{% endif %}</button></form></div>
+                        <div class="upgrade-row" data-upgrade-category="{{ category }}" data-upgrade-name="{{ name }}"><span>{{ category }}</span><strong>{{ name }}</strong><span>{{ upgrade.description }}</span><span>£{{ "{:,}".format(upgrade.cost) }}</span><form class="upgrade-form" action="{{ url_for('purchase_upgrade') }}" method="post"><input type="hidden" name="category" value="{{ category }}"><input type="hidden" name="name" value="{{ name }}"><button class="small-button" {% if upgrade.purchased or data.money < upgrade.cost %}disabled{% endif %}>{% if upgrade.purchased %}Bought{% elif data.money < upgrade.cost %}Not enough money{% else %}Buy{% endif %}</button></form></div>
                         {% endfor %}
                     {% endfor %}
                 </div>

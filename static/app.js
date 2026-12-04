@@ -83,7 +83,7 @@ async function postWithoutRefresh(form) {
         const button = form.querySelector('button');
         if (button) {
             button.disabled = true;
-            button.textContent = 'Purchased';
+            button.textContent = 'Bought';
         }
         if (row) row.classList.add('purchased');
     }
