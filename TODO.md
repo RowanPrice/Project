@@ -1,4 +1,5 @@
 - [x] get upgrades doing something
+- [ ] get ALL upgrades doing stuff
 - [x] add docstrings
 - [ ] sprites
 - [ ] add hiring
