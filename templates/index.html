@@ -138,7 +138,9 @@
                             <p id="time-left">{% if data.science.enrichment.in_progress %}{{ "%.0f"|format(data.science.enrichment.time_left) }} seconds remaining{% else %}Ready for a new batch{% endif %}</p>
                         </div>
                     </div>
-                    <div class="sprite-placeholder">{% if data.science.enrichment.in_progress %}<img src="/sprites/interior_sprites/Centrifuge_closed.svg" alt="Centrifuge closed lid">{%  else %}<img src="/sprites/interior_sprites/Centrifuge_open.svg" alt="Centrifuge open lid">{% endif %}</div>
+                    <div class="sprite-placeholder">
+                        <img id="centrifuge-sprite" src="{{ url_for('centrifuge_image', filename='Centrifuge_closed.svg' if data.science.enrichment.in_progress else 'Centrifuge_open.svg') }}" data-closed-src="{{ url_for('centrifuge_image', filename='Centrifuge_closed.svg') }}"data-open-src="{{ url_for('centrifuge_image', filename='Centrifuge_open.svg') }}" alt="{{ 'Centrifuge closed lid' if data.science.enrichment.in_progress else 'Centrifuge open lid' }}">
+                    </div>
                 </div>
                 <button type="button" class="dev-button" id="skip-enrichment">DEV: Skip wait</button>
             </section>

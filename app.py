@@ -66,7 +66,13 @@ def index():
 def battery_image(filename):
     if filename not in ("Battery_no_zap.svg", "Battery_zap.svg"):
         return "Not found", 404
-    return send_from_directory(os.path.join("sprites","interior_sprites"), filename)
+    return send_from_directory(os.path.join(app.root_path, "sprites", "interior_sprites"), filename)
+
+@app.route("/centrifuge-image/<filename>")
+def centrifuge_image(filename):
+    if filename not in ("Centrifuge_closed.svg", "Centrifuge_open.svg"):
+        return "Not found", 404
+    return send_from_directory(os.path.join(app.root_path, "sprites", "interior_sprites"), filename)
 
 @app.post("/building/<building>")
 def enter_building(building):

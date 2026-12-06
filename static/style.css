@@ -90,6 +90,7 @@ h3 { font-size: 18px; }
 .reactor-toggle { background: #9bb8ca; color: var(--ink); }
 .small-button:disabled, .primary-button:disabled { background: #b5c9d5; }
 .sprite-placeholder { background: var(--panel); color: var(--muted); }
+.sprite-placeholder img {width: 300px;height: 400px;object-fit: contain;}
 .dev-button { background: var(--green); color: var(--ink); }
 .amount-row input, .shop-dialog input { background: var(--panel-light); }
 dialog::backdrop { background: rgba(23, 50, 77, .35); }

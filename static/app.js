@@ -156,11 +156,16 @@ async function refreshState() {
     if (!response.ok) return;
     const data = await response.json();
     const enrichment = data.science.enrichment;
+    const centrifugeSprite = document.getElementById('centrifuge-sprite');
     const progressValue = document.getElementById('progress-value');
     const timeLeft = document.getElementById('time-left');
     const enrichedFuel = document.getElementById('enriched-fuel');
     const unenrichedFuel = document.getElementById('unenriched-fuel');
     updateMoney(data);
+    if (centrifugeSprite) {
+        centrifugeSprite.src = enrichment.in_progress ? centrifugeSprite.dataset.closedSrc : centrifugeSprite.dataset.openSrc;
+        centrifugeSprite.alt = enrichment.in_progress ? 'Centrifuge closed lid' : 'Centrifuge open lid';
+    }
     if (progressValue) progressValue.textContent = `${(enrichment.progress * 100).toFixed(1)}%`;
     if (timeLeft) timeLeft.textContent = enrichment.in_progress ? `${Math.ceil(enrichment.time_left)} seconds remaining` : 'Ready for a new batch';
     if (enrichedFuel) enrichedFuel.textContent = data.science.enriched_fuel;
