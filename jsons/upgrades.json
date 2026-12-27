@@ -24,19 +24,19 @@
     }
   },
   "Contract Systems": {
-    "Increased Reputation": {
+    "Better Contracts": {
       "cost": 1000000,
       "description": "Better paying contracts are more likely to appear",
       "purchased": false,
       "effect": -1
     },
-    "Grateful Companies": {
+    "Better Contracts+": {
       "cost": 1000000,
-      "description": "Payment on contract completion increased by 15%",
+      "description": "Better paying contracts are more likely to appear",
       "purchased": false,
-      "effect": 1.15
+      "effect": -1
     },
-    "Better connections": {
+    "Better Contracts++": {
       "cost": 1000000,
       "description": "Better paying contracts are more likely to appear",
       "purchased": false,

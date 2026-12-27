@@ -86,6 +86,40 @@ class Game:
             raise ValueError("Rate percentage must be between 0 and 100")
         self.battery.rate_percentage = percentage
 
+    def set_displayed_contracts(self):
+        if self.upgrades["Contract Systems"]["Better Contracts++"]["purchased"]:
+            for i in range(3):
+                if random.randint(1,11) <7:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Epic"])), 1))
+                elif random.randint(1,11) < 10:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Legendary"])), 1))
+                else:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Mythic"])), 1))
+        elif self.upgrades["Contract Systems"]["Better Contracts+"]["purchased"]:
+            for i in range(3):
+                if random.randint(1,11) <7:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Rare"])), 1))
+                elif random.randint(1,11) < 10:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Epic"])), 1))
+                else:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Legendary"])), 1))
+        elif self.upgrades["Contract Systems"]["Better Contracts"]["purchased"]:
+            for i in range(3):
+                if random.randint(1,11) <7:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Uncommon"])), 1))
+                elif random.randint(1,11) < 10:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Rare"])), 1))
+                else:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Epic"])), 1))
+        else:
+            for i in range(3):
+                if random.randint(1,11) <7:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Common"])), 1))
+                elif random.randint(1,11) < 10:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Uncommon"])), 1))
+                else:
+                    self.displayed_contracts_indicies.append(random.sample(range(len(self.contracts["Rare"])), 1))
+
     def update_battery(self, elapsed_seconds:int|float) -> int|float:
         """
         if the battery's mode is charging or discharging, handle calling either of the applicable functions
@@ -362,7 +396,7 @@ class Game:
         """
         if override == 0:
             pass
-        elif self.active_contract is not -1 and 0 <= self.active_contract < len(self.contracts):
+        elif self.active_contract != -1 and 0 <= self.active_contract < len(self.contracts):
             self.contracts[self.active_contract]["total_power_required"] = int(self.contracts[self.active_contract]["total_power_required"]) - self.energy_production * elapsed_seconds
             if self.contracts[self.active_contract]["total_power_required"] <= 0:
                 self.money += self.contracts[self.active_contract]["money_on_completion"]

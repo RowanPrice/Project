@@ -1,44 +1,200 @@
-[
-  {
-    "title": "National Grid Supply",
-    "pay_per_watt": 0.08,
-    "total_power_required": 50000000,
-    "money_on_completion": 10000,
-    "description": "Supply stable power to the national grid."
+{
+  "Common": {
+    "National Grid Supply": {
+      "pay_per_watt": 0.08,
+      "total_power_required": 50000000,
+      "money_on_completion": 800000,
+      "description": "Supply stable power to the national grid."
+    },
+    "Mountain Town Microgrid": {
+      "pay_per_watt": 0.1,
+      "total_power_required": 30000000,
+      "money_on_completion": 600000,
+      "description": "Provide affordable power to a small mountain community."
+    },
+    "Local Bus Depot": {
+      "pay_per_watt": 0.06,
+      "total_power_required": 40000000,
+      "money_on_completion": 480000,
+      "description": "Keep a local bus depot supplied during its daily service."
+    },
+    "Small Factory": {
+      "pay_per_watt": 0.08,
+      "total_power_required": 60000000,
+      "money_on_completion": 960000,
+      "description": "Provide reliable power for a small manufacturing plant."
+    },
+    "Farm Cooperative": {
+      "pay_per_watt": 0.1,
+      "total_power_required": 50000000,
+      "money_on_completion": 1000000,
+      "description": "Supply electricity to a cooperative of nearby farms."
+    }
   },
-  {
-    "title": "Industrial Power Agreement",
-    "pay_per_watt": 0.12,
-    "total_power_required": 80000000,
-    "money_on_completion": 15000,
-    "description": "Provide reliable energy for a high-demand industrial site."
+  "Uncommon": {
+    "Industrial Power Agreement": {
+      "pay_per_watt": 0.12,
+      "total_power_required": 80000000,
+      "money_on_completion": 2400000,
+      "description": "Provide reliable energy for a high-demand industrial site."
+    },
+    "Emergency Reserve Contract": {
+      "pay_per_watt": 0.18,
+      "total_power_required": 40000000,
+      "money_on_completion": 1800000,
+      "description": "Keep reserve capacity available for emergency demand."
+    },
+    "Research Facility Supply": {
+      "pay_per_watt": 0.15,
+      "total_power_required": 150000000,
+      "money_on_completion": 5625000,
+      "description": "Provide power to a cutting-edge research facility."
+    },
+    "Warehouse District": {
+      "pay_per_watt": 0.12,
+      "total_power_required": 90000000,
+      "money_on_completion": 2700000,
+      "description": "Power a busy warehouse district through a delivery season."
+    },
+    "Rapid Transit Network": {
+      "pay_per_watt": 0.15,
+      "total_power_required": 110000000,
+      "money_on_completion": 4125000,
+      "description": "Maintain energy for an expanding rapid transit network."
+    },
+    "Data Archive": {
+      "pay_per_watt": 0.18,
+      "total_power_required": 130000000,
+      "money_on_completion": 5850000,
+      "description": "Keep a large secure data archive continuously powered."
+    },
+    "Commercial Greenhouse": {
+      "pay_per_watt": 0.2,
+      "total_power_required": 75000000,
+      "money_on_completion": 3750000,
+      "description": "Provide controlled lighting and heat to a commercial greenhouse."
+    }
   },
-  {
-    "title": "Emergency Reserve Contract",
-    "pay_per_watt": 0.18,
-    "total_power_required": 40000000,
-    "money_on_completion": 8000,
-    "description": "Keep reserve capacity available for emergency demand."
+  "Rare": {
+    "Hospital Emergency Grid": {
+      "pay_per_watt": 0.22,
+      "total_power_required": 65000000,
+      "money_on_completion": 4290000,
+      "description": "Keep a hospital emergency grid running through a prolonged outage."
+    },
+    "Offshore Research Station": {
+      "pay_per_watt": 0.28,
+      "total_power_required": 180000000,
+      "money_on_completion": 15120000,
+      "description": "Supply uninterrupted power to a remote offshore research station."
+    },
+    "Emergency Shelter Grid": {
+      "pay_per_watt": 0.22,
+      "total_power_required": 85000000,
+      "money_on_completion": 5610000,
+      "description": "Supply a network of shelters during a major regional crisis."
+    },
+    "Orbital Launch Center": {
+      "pay_per_watt": 0.27,
+      "total_power_required": 170000000,
+      "money_on_completion": 13770000,
+      "description": "Meet the demanding power requirements of an orbital launch center."
+    },
+    "Automated Shipyard": {
+      "pay_per_watt": 0.32,
+      "total_power_required": 110000000,
+      "money_on_completion": 10560000,
+      "description": "Power automated docks and construction systems at a major shipyard."
+    },
+    "Cryogenic Research Lab": {
+      "pay_per_watt": 0.35,
+      "total_power_required": 80000000,
+      "money_on_completion": 8400000,
+      "description": "Maintain extreme cooling for sensitive cryogenic experiments."
+    }
   },
-  {
-    "title": "Research Facility Supply",
-    "pay_per_watt": 0.15,
-    "total_power_required": 150000000,
-    "money_on_completion": 20000,
-    "description": "Provide power to a cutting-edge research facility."
+  "Epic": {
+    "Dr Frankenstein's Laboratory": {
+      "pay_per_watt": 0.5,
+      "total_power_required": 10000000,
+      "money_on_completion": 1750000,
+      "description": "Supply electricity to Dr Frankenstein's laboratory."
+    },
+    "Larry's Lamps": {
+      "pay_per_watt": 0.5,
+      "total_power_required": 70000000,
+      "money_on_completion": 12250000,
+      "description": "Supply electricity to a lamp shop."
+    },
+    "Secret Government Project": {
+      "pay_per_watt": 0.45,
+      "total_power_required": 220000000,
+      "money_on_completion": 34650000,
+      "description": "Meet the enormous energy demand of a classified government project."
+    },
+    "Deepwater Energy Platform": {
+      "pay_per_watt": 0.4,
+      "total_power_required": 180000000,
+      "money_on_completion": 25200000,
+      "description": "Supply a deepwater research and energy platform."
+    },
+    "Experimental Reactor": {
+      "pay_per_watt": 0.45,
+      "total_power_required": 90000000,
+      "money_on_completion": 14175000,
+      "description": "Provide stable power to an experimental reactor test site."
+    },
+    "Orbital Station": {
+      "pay_per_watt": 0.5,
+      "total_power_required": 200000000,
+      "money_on_completion": 35000000,
+      "description": "Keep a permanently inhabited orbital station operational."
+    },
+    "Fusion Test Facility": {
+      "pay_per_watt": 0.55,
+      "total_power_required": 160000000,
+      "money_on_completion": 30800000,
+      "description": "Power a high-output fusion test facility."
+    }
   },
-  {
-    "title": "Dr Frankenstein's Laboratory",
-    "pay_per_watt": 0.5,
-    "total_power_required": 10000000,
-    "money_on_completion": 5000,
-    "description": "Supply electricity to Dr Frankenstein's laboratory."
+  "Legendary": {
+    "Quantum Computing Array": {
+      "pay_per_watt": 0.7,
+      "total_power_required": 90000000,
+      "money_on_completion": 25200000,
+      "description": "Power a high-performance quantum computing array."
+    },
+    "Mega-City Grid": {
+      "pay_per_watt": 0.6,
+      "total_power_required": 250000000,
+      "money_on_completion": 60000000,
+      "description": "Supply an entire mega-city during a prolonged grid failure."
+    },
+    "Arcology Power Core": {
+      "pay_per_watt": 0.7,
+      "total_power_required": 220000000,
+      "money_on_completion": 61600000,
+      "description": "Maintain the power core of a self-contained arcology."
+    },
+    "Antimatter Laboratory": {
+      "pay_per_watt": 0.8,
+      "total_power_required": 140000000,
+      "money_on_completion": 44800000,
+      "description": "Provide extreme, uninterrupted power to an antimatter laboratory."
+    }
   },
-  {
-    "title": "Larry's Lamps",
-    "pay_per_watt": 0.5,
-    "total_power_required": 70000000,
-    "money_on_completion": 10000,
-    "description": "Supply electricity to a lamp shop."
+  "Mythic": {
+    "Deep-Space Relay": {
+      "pay_per_watt": 0.9,
+      "total_power_required": 300000000,
+      "money_on_completion": 135000000,
+      "description": "Power a relay capable of communicating across deep space."
+    },
+    "World Shield Network": {
+      "pay_per_watt": 1.0,
+      "total_power_required": 400000000,
+      "money_on_completion": 200000000,
+      "description": "Supply the planetary shield network during a world-threatening event."
+    }
   }
-]
+}

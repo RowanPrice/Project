@@ -26,10 +26,14 @@ h1, h2, h3 { margin: 0; font-weight: normal; } h1 { font-size: 34px; } h2 { font
 .mode-button.active, .science-tab.active { color: var(--ink); border-color: var(--green); }
 .workspace { background: var(--bg); border: 1px solid var(--line); padding: 26px; min-height: 610px; }
 .back-button { color: var(--green); background: transparent; border: 1px solid var(--line); padding: 8px 13px; margin: 20px 0 2px; border-radius: 4px; }
-.map-screen { background: var(--bg); border: 0; padding: 32px; min-height: 610px; }
-.building-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
-.building-card { min-height: 130px; border: 1px solid var(--line); background: white; text-align: left; }
-.building-card button, .building-card > div { width: 100%; height: 100%; padding: 16px; color: black; background: white; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.map-screen { position: relative; background-image: url('/map-image/Map_background.svg'); background-size: 200% 230%; background-position: center 110%; background-repeat: no-repeat; border: 0; padding: 32px; min-height: 610px;}
+.building-grid { display: block; margin-top: 34px; }
+.building-card { position: absolute; width: 18%; height: auto; aspect-ratio: 210 / 297; min-height: 130px; border: 1px solid var(--line); background: white; text-align: left; }
+.building-card.operational { left: 26%; top: -6%; }
+.building-card.research { left: 38%; top: 15%; }
+.building-card.energy { left: 66%; top: 15%; }
+.building-card.administration { left: 53%; top: -8%; }
+.building-card button, .building-card > div { width: 100%; height: auto; padding: 16px; color: black; background: white; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .building-card.operational, .building-card.research, .building-card.energy, .building-card.administration { border-top: 0; }
 .building-card.energy { border-top: 0; }.energy .building-icon { color: var(--green); }
 .building-card.administration { border-top: 0; }.administration .building-icon { color: var(--green); }
@@ -58,7 +62,6 @@ dialog { color: var(--ink); background: var(--panel); border: 1px solid var(--gr
 dialog::backdrop { background: var(--bg); }
 .rod-value { color: var(--ink); font-size: 18px; line-height: 1.2; }
 
-/* Shared, restrained control-room styling. */
 body { font-family: Arial, sans-serif; font-size: 14px; }
 button, input { font-family: Arial, sans-serif; }
 .topbar { padding-top: 24px; padding-bottom: 18px; }
@@ -75,6 +78,8 @@ h3 { font-size: 18px; }
 .map-screen { padding: 22px; }
 .building-grid { gap: 10px; margin-top: 24px; }
 .building-card strong { font-size: 18px; }
+.building-card { background: transparent; border: 0; }
+.building-card button { position: absolute; left: 0; bottom: 0; height: 50%; padding: 0; overflow: visible; background: transparent; border: 0; }
 .metric-grid { gap: 8px; margin: 22px 0; }
 .metric-card, .control-panel { padding: 14px; }
 .metric-card strong { font-size: 24px; }
@@ -88,6 +93,7 @@ h3 { font-size: 18px; }
 .fuel-buy-line .plus-button { width: auto; height: auto; padding: 8px 12px; font-size: 14px; }
 .rod-track { background: #c4dbe8; }
 .reactor-toggle { background: #9bb8ca; color: var(--ink); }
+.building-image { display: block; width: 100%; height: auto; object-fit: contain; transform: translateY(-50%); pointer-events: none; }
 .small-button:disabled, .primary-button:disabled { background: #b5c9d5; }
 .sprite-placeholder { background: var(--panel); color: var(--muted); }
 .sprite-placeholder img {width: 300px;height: 400px;object-fit: contain;}

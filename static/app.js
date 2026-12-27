@@ -64,8 +64,10 @@ function updateReactorDisplay(data) {
     });
     const temperature = document.getElementById('temperature');
     const rodDepth = document.getElementById('rod-depth');
+    const energy = document.getElementById('energy');
     if (temperature) temperature.textContent = `${data.reactor.temperature}°C`;
     if (rodDepth) rodDepth.textContent = data.reactor.average_rod_depth;
+    if (energy) energy.textContent = Math.round(data.reactor.energy_production);
 }
 
 async function postWithoutRefresh(form) {

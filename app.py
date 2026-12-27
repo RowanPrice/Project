@@ -53,7 +53,10 @@ def state():
         },
         "administration": {
             "active_contract": game.active_contract,
-            "contracts": game.contracts
+            "contracts": [
+                {"index": contract_index, **game.contracts[contract_index]}
+                for contract_index in game.displayed_contract_indices
+            ]
         }
     }
 
@@ -67,6 +70,12 @@ def battery_image(filename):
     if filename not in ("Battery_no_zap.svg", "Battery_zap.svg"):
         return "Not found", 404
     return send_from_directory(os.path.join(app.root_path, "sprites", "interior_sprites"), filename)
+
+@app.route("/map-image/<filename>")
+def map_image(filename):
+    if filename not in ("Power_plant.svg", "Power_plant2.svg", "Science-centre.svg", "Battery_map.svg", "Administrative_building.svg", "Map_background.svg"):
+        return "Not found", 404
+    return send_from_directory(os.path.join(app.root_path, "sprites", "map_sprites"), filename)
 
 @app.route("/centrifuge-image/<filename>")
 def centrifuge_image(filename):
